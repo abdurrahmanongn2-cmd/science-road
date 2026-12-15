@@ -329,6 +329,28 @@ search.addEventListener("input", function() {
     card.style.display = card.textContent.toLocaleLowerCase("tr").includes(query) ? "" : "none";
   });
 });
+
+<section id="auth-section" class="auth-section">
+  <h2>Science Road'a Katıl</h2>
+  <p>Bilim ve teknoloji topluluğuna katıl.</p>
+
+  <div class="auth-box">
+    <h3>Giriş Yap</h3>
+    <input type="email" id="login-email" placeholder="E-posta">
+    <input type="password" id="login-password" placeholder="Şifre">
+    <button onclick="login()">Giriş Yap</button>
+  </div>
+
+  <div class="auth-box">
+    <h3>Hesap Oluştur</h3>
+    <input type="text" id="register-username" placeholder="Kullanıcı adı">
+    <input type="email" id="register-email" placeholder="E-posta">
+    <input type="password" id="register-password" placeholder="Şifre (en az 8 karakter)">
+    <button onclick="register()">Kayıt Ol</button>
+  </div>
+
+  <p id="auth-message"></p>
+</section>
 </script>
 
 </body>
