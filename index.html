@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Road | Bilim ve Teknoloji</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080f1c;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            padding: 25px 8%;
+            border-bottom: 1px solid #243247;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 110px 20px;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 14px 28px;
+            background: #0284c7;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .sections {
+            padding: 40px 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #111e30;
+            padding: 30px;
+            border: 1px solid #243247;
+            border-radius: 12px;
+        }
+
+        .card h2 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #94a3b8;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SCIENCE ROAD</div>
+    <nav>
+        <a href="#">Ana Sayfa</a>
+        <a href="#kesfet">Keşfet</a>
+        <a href="#topluluk">Topluluk</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Explore <span>Science.</span></h1>
+    <p>Bilim, teknoloji ve mühendisliğin buluşma noktası.</p>
+    <a href="#kesfet" class="button">Keşfetmeye Başla</a>
+</section>
+
+<section class="sections" id="kesfet">
+
+    <div class="card">
+        <h2>Yapay Zekâ</h2>
+        <p>Makine öğrenmesi, derin öğrenme ve yeni nesil modeller.</p>
+    </div>
+
+    <div class="card">
+        <h2>Bilgisayar Bilimi</h2>
+        <p>Programlama, algoritmalar ve yazılım mühendisliği.</p>
+    </div>
+
+    <div class="card">
+        <h2>Bilim ve Araştırma</h2>
+        <p>Bilimsel keşifler, araştırmalar ve akademik çalışmalar.</p>
+    </div>
+
+    <div class="card">
+        <h2>Mühendislik</h2>
+        <p>Robotik, elektronik ve teknoloji projeleri.</p>
+    </div>
+
+</section>
+
+<footer id="topluluk">
+    SCIENCE ROAD © 2026 | Knowledge Has No Limits
+</footer>
+
+</body>
+</html>
