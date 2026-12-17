@@ -1,397 +1,52 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Science Road | Bilim ve Teknoloji Topluluğu</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Science Road: bilim, teknoloji, yazılım ve araştırma topluluğu.">
+<title>Science Road | Bilim ve Teknoloji</title>
 <style>
-:root {
-  --bg:#080d18;
-  --panel:#111a2b;
-  --panel2:#17243a;
-  --line:#26354c;
-  --text:#edf3fc;
-  --muted:#94a5bd;
-  --blue:#60a5fa;
-  --cyan:#38bdf8;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-a { color:inherit; text-decoration:none; }
-header {
-  height:72px;
-  padding:0 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  background:#080d18ee;
-  z-index:5;
-}
-.logo { font-size:23px; font-weight:bold; letter-spacing:1px; }
-.logo span { color:var(--blue); }
-nav { display:flex; gap:23px; color:var(--muted); font-size:14px; }
-nav a:hover { color:var(--blue); }
-.header-button {
-  background:#2563eb;
-  padding:11px 17px;
-  border-radius:9px;
-  font-size:13px;
-}
-.layout {
-  max-width:1400px;
-  margin:auto;
-  padding:30px 4%;
-  display:grid;
-  grid-template-columns:220px minmax(0,1fr) 270px;
-  gap:25px;
-}
-.panel {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:14px;
-}
-.sidebar { padding:20px; height:max-content; }
-.section-label {
-  color:#71839e;
-  font-size:11px;
-  letter-spacing:1.5px;
-  margin:8px 0 15px;
-}
-.side-link {
-  display:block;
-  padding:12px;
-  border-radius:8px;
-  color:#b6c4d8;
-  font-size:14px;
-  margin:3px 0;
-}
-.side-link:hover,.side-link.active {
-  background:var(--panel2);
-  color:var(--blue);
-}
-.hero {
-  padding:34px;
-  border:1px solid #24436b;
-  border-radius:16px;
-  background:linear-gradient(120deg,#122846,#111a2b 70%);
-  margin-bottom:25px;
-}
-.hero small { color:var(--cyan); letter-spacing:2px; }
-.hero h1 { font-size:35px; margin:15px 0 12px; }
-.hero p { color:#b3c4da; line-height:1.7; max-width:620px; }
-.hero a {
-  display:inline-block;
-  background:#2563eb;
-  padding:12px 18px;
-  border-radius:8px;
-  margin-top:10px;
-  font-size:14px;
-}
-.section-heading {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin:28px 0 15px;
-}
-.section-heading h2 { font-size:19px; }
-.section-heading span { color:var(--muted); font-size:12px; }
-.search {
-  width:100%;
-  padding:14px 16px;
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:9px;
-  color:white;
-  outline:none;
-}
-.search:focus { border-color:var(--blue); }
-.feed-card {
-  padding:22px;
-  margin-bottom:15px;
-}
-.tag {
-  color:var(--cyan);
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:1px;
-}
-.feed-card h3 { font-size:18px; margin:12px 0 9px; }
-.feed-card p { color:var(--muted); line-height:1.7; font-size:14px; }
-.meta {
-  color:#72849f;
-  font-size:12px;
-  margin-top:18px;
-  display:flex;
-  gap:17px;
-}
-.category-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:13px;
-}
-.category {
-  padding:20px;
-  min-height:125px;
-  transition:.2s;
-}
-.category:hover { border-color:var(--blue); transform:translateY(-2px); }
-.category .symbol { font-size:23px; }
-.category h3 { font-size:15px; margin:12px 0 7px; }
-.category p { color:var(--muted); font-size:12px; line-height:1.5; }
-.right-card { padding:20px; margin-bottom:17px; }
-.right-card h3 { font-size:15px; margin-top:0; }
-.trend {
-  padding:12px 0;
-  border-bottom:1px solid var(--line);
-  font-size:13px;
-  line-height:1.5;
-}
-.trend:last-child { border:0; }
-.trend small { display:block; color:var(--muted); margin-top:5px; }
-.join {
-  background:linear-gradient(145deg,#16355c,#111a2b);
-  border-color:#24436b;
-}
-.join p { color:var(--muted); font-size:13px; line-height:1.6; }
-footer {
-  border-top:1px solid var(--line);
-  padding:28px 5%;
-  color:var(--muted);
-  text-align:center;
-  font-size:12px;
-}
-@media(max-width:1050px) {
-  .layout { grid-template-columns:190px minmax(0,1fr); }
-  .right-column { display:none; }
-}
-@media(max-width:700px) {
-  header { padding:0 18px; }
-  nav { display:none; }
-  .layout { display:block; padding:18px; }
-  .sidebar { margin-bottom:20px; }
-  .hero { padding:24px; }
-  .hero h1 { font-size:28px; }
-  .category-grid { grid-template-columns:1fr 1fr; }
-}
-</style>
-</head>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#17243a;--line:#26354c;--text:#edf3fc;--muted:#9aabc2;--blue:#60a5fa;--cyan:#38bdf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:#080d18ee;border-bottom:1px solid var(--line);padding:0 5%;min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.logo{font-size:22px;font-weight:bold;letter-spacing:1px}.logo span{color:var(--blue)}nav{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}nav a:hover,.side a:hover{color:var(--blue)}
+.wrap{max-width:1240px;margin:auto;padding:32px 22px;display:grid;grid-template-columns:205px minmax(0,1fr);gap:24px}.side,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px}.side{padding:18px;height:max-content;position:sticky;top:90px}.side h4{font-size:10px;color:#71839e;letter-spacing:1.5px;margin:12px 8px}.side a{display:block;padding:11px 9px;border-radius:8px;color:#bdc9d9;font-size:14px}.side a:hover{background:var(--panel2)}
+.hero{padding:38px;border:1px solid #24436b;border-radius:16px;background:linear-gradient(120deg,#122846,#111a2b 75%)}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px}.hero h1{font-size:clamp(29px,4vw,44px);line-height:1.15;margin:15px 0}.hero p{max-width:700px;color:#bdcce0;line-height:1.8}.btn{display:inline-block;background:#2563eb;padding:12px 17px;border-radius:8px;margin:8px 8px 0 0;font-size:13px}.btn.secondary{background:#20324b;border:1px solid #39516f}
+h2{font-size:21px;margin:32px 0 14px}.muted{color:var(--muted);line-height:1.7}.search{width:100%;margin-top:22px;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:white;font-size:15px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.filter{background:var(--panel2);border:1px solid var(--line);color:#bdc9d9;padding:9px 12px;border-radius:20px;cursor:pointer}.filter.active{background:#1d4e89;color:white;border-color:#397bc3}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{padding:20px;transition:.2s}.card:hover{border-color:#4779ad;transform:translateY(-2px)}.tag{font-size:10px;letter-spacing:1px;color:var(--cyan)}.card h3{font-size:17px;margin:10px 0}.card p{color:var(--muted);font-size:13px;line-height:1.7}.read{color:var(--blue);font-size:13px}.callout{padding:24px;margin-top:24px;background:linear-gradient(130deg,#142c49,#111a2b)}footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:800px){nav{display:none}.wrap{display:block;padding:18px}.side{position:static;margin-bottom:18px;display:grid;grid-template-columns:repeat(2,1fr)}.side h4{grid-column:1/-1}.grid{grid-template-columns:1fr}.hero{padding:25px}}
+</style></head>
 <body>
-
-<header>
-  <a class="logo" href="index.html">SCIENCE <span>ROAD</span></a>
-  <nav>
-    <a href="index.html">Ana Sayfa</a>
-    <a href="ai.html">Yapay Zekâ</a>
-    <a href="computer-science.html">Bilgisayar Bilimleri</a>
-    <a href="research.html">Araştırma</a>
-    <a href="projects.html">Projeler</a>
-  </nav>
-  <a class="header-button" href="#topluluk">Topluluğu keşfet</a>
-</header>
-
-<div class="layout">
-
-<aside class="sidebar panel">
-  <div class="section-label">ANA MENÜ</div>
-  <a class="side-link active" href="index.html">⌂　Keşfet</a>
-  <a class="side-link" href="#gundem">◈　Gündem</a>
-  <a class="side-link" href="#kategoriler">▦　Kategoriler</a>
-  <a class="side-link" href="#topluluk">◎　Topluluk</a>
-
-  <div class="section-label" style="margin-top:28px">BİLİM VE TEKNOLOJİ</div>
-  <a class="side-link" href="ai.html">✳　Yapay Zekâ</a>
-  <a class="side-link" href="computer-science.html">⌘　Bilgisayar Bilimleri</a>
-  <a class="side-link" href="research.html">⚛　Bilim ve Araştırma</a>
-  <a class="side-link" href="projects.html">⚙　Laboratuvar</a>
-
-  <div class="section-label" style="margin-top:28px">TOPLULUK</div>
-  <a class="side-link" href="community.html">◉　Tartışmalar</a>
-</aside>
-
+<header><a class="logo" href="index.html">SCIENCE <span>ROAD</span></a><nav><a href="index.html">Ana Sayfa</a><a href="ai.html">Yapay Zekâ</a><a href="computer-science.html">Bilgisayar Bilimleri</a><a href="research.html">Araştırma</a><a href="projects.html">Projeler</a><a href="community.html">Topluluk</a></nav></header>
+<div class="wrap">
+<aside class="side"><h4>KEŞFET</h4><a href="#gundem">◈ Gündem ve yazılar</a><a href="#alanlar">▦ Keşif alanları</a><a href="#rehberler">⌘ Öğrenme rehberleri</a><h4>PLATFORM</h4><a href="community.html">◎ Topluluk</a><a href="projects.html">⚙ Proje laboratuvarı</a><a href="research.html">⚛ Bilim ve araştırma</a></aside>
 <main>
-  <section class="hero">
-    <small>SCIENCE • TECHNOLOGY • INNOVATION</small>
-    <h1>Bilginin sınırlarını birlikte keşfet.</h1>
-    <p>Bilim, yapay zekâ ve teknoloji dünyasını keşfet. Araştırmalarını paylaş, sorular sor, projeler geliştir ve geleceği üreten topluluğun bir parçası ol.</p>
-    <a href="#kategoriler">Keşfetmeye başla →</a>
-  </section>
-
-  <input class="search" id="search" type="search" placeholder="Bilim, teknoloji veya konu ara...">
-
-  <div class="section-heading" id="kategoriler">
-    <h2>Keşif alanları</h2>
-    <span>Bilgiye açılan kapılar</span>
-  </div>
-
-  <section class="category-grid">
-    <a class="category panel" href="ai.html">
-      <div class="symbol">✳</div>
-      <h3>Yapay Zekâ</h3>
-      <p>Makine öğrenmesi, LLM ve derin öğrenme.</p>
-    </a>
-    <a class="category panel" href="computer-science.html">
-      <div class="symbol">⌘</div>
-      <h3>Bilgisayar Bilimleri</h3>
-      <p>Yazılım, algoritmalar ve sistemler.</p>
-    </a>
-    <a class="category panel" href="research.html">
-      <div class="symbol">⚛</div>
-      <h3>Bilim ve Araştırma</h3>
-      <p>Fizik, matematik ve akademik çalışmalar.</p>
-    </a>
-    <a class="category panel" href="projects.html">
-      <div class="symbol">⚙</div>
-      <h3>Projeler ve Laboratuvar</h3>
-      <p>Robotik, elektronik ve açık kaynak.</p>
-    </a>
-  </section>
-
-  <div class="section-heading" id="gundem">
-    <h2>Öne çıkan tartışmalar</h2>
-    <span>Örnek içerikler</span>
-  </div>
-
-  <section id="feed">
-    <article class="feed-card panel">
-      <span class="tag">YAPAY ZEKÂ</span>
-      <h3>Büyük dil modelleri nasıl eğitiliyor?</h3>
-      <p>Bir dil modelinin veri toplama aşamasından ön eğitim, ince ayar ve insan geri bildirimiyle geliştirilmesine kadar uzanan süreci inceleyelim.</p>
-      <div class="meta"><span>Bilgi paylaşımı</span><span>Yapay Zekâ</span></div>
-    </article>
-    <article class="feed-card panel">
-      <span class="tag">BİLGİSAYAR BİLİMLERİ</span>
-      <h3>Python mu, C mi? Programlamaya nereden başlanmalı?</h3>
-      <p>Programlama öğrenmek isteyenler için dillerin kullanım alanlarını, avantajlarını ve öğrenme yaklaşımlarını tartışalım.</p>
-      <div class="meta"><span>Soru ve tartışma</span><span>Programlama</span></div>
-    </article>
-    <article class="feed-card panel">
-      <span class="tag">BİLİM VE ARAŞTIRMA</span>
-      <h3>Kuantum bilgisayarlar klasik bilgisayarların yerini alabilir mi?</h3>
-      <p>Kuantum hesaplamanın çalışma mantığını ve hangi problemlerde avantaj sağlayabileceğini keşfedelim.</p>
-      <div class="meta"><span>Araştırma konusu</span><span>Fizik</span></div>
-    </article>
-    <article class="feed-card panel">
-      <span class="tag">PROJELER</span>
-      <h3>ESP32 ile akıllı ev sistemi geliştirmek</h3>
-      <p>Sensörler, mikrodenetleyiciler ve internet bağlantısıyla kendi IoT projemizi nasıl tasarlayabiliriz?</p>
-      <div class="meta"><span>Proje fikri</span><span>Elektronik</span></div>
-    </article>
-  </section>
-
-  <div class="section-heading" id="topluluk">
-    <h2>Science Road topluluğu</h2>
-  </div>
-  <section class="panel feed-card">
-    <h3>Bilgini paylaş. Soru sor. Birlikte üret.</h3>
-    <p>Science Road, farklı alanlardan meraklı insanları bilim ve teknoloji etrafında buluşturmayı hedefliyor.</p>
-    <a class="header-button" href="community.html">Topluluk sayfasına git →</a>
-  </section>
-</main>
-
-<aside class="right-column">
-  <section class="right-card panel">
-    <h3>Science Road hakkında</h3>
-    <p style="color:#94a5bd;font-size:13px;line-height:1.7">Bilimsel düşünceyi, teknoloji üretimini ve açık bilgi paylaşımını destekleyen bağımsız topluluk platformu.</p>
-  </section>
-  <section class="right-card panel">
-    <h3>Keşif başlıkları</h3>
-    <div class="trend">Yapay zekâ modelleri<small>Makine öğrenmesi ve LLM</small></div>
-    <div class="trend">Açık kaynak yazılım<small>GitHub ve geliştirici dünyası</small></div>
-    <div class="trend">Uzay ve astronomi<small>Evren ve yeni keşifler</small></div>
-    <div class="trend">Robotik sistemler<small>Elektronik ve otomasyon</small></div>
-  </section>
-  <section class="right-card panel join">
-    <h3>Geleceği birlikte üretelim.</h3>
-    <p>Science Road topluluğunun ilk üyelerinden biri ol.</p>
-    <a href="community.html" style="color:#60a5fa;font-size:13px">Topluluğu incele →</a>
-  </section>
-</aside>
-
-</div>
-
-<footer>SCIENCE ROAD · Bilim, teknoloji ve açık bilgi paylaşımı.</footer>
-
-<script>
-const search = document.getElementById("search");
-const cards = document.querySelectorAll("#feed .feed-card");
-search.addEventListener("input", function() {
-  const query = this.value.toLocaleLowerCase("tr");
-  cards.forEach(card => {
-    card.style.display = card.textContent.toLocaleLowerCase("tr").includes(query) ? "" : "none";
-  });
-});
-
-<section id="auth-section" class="auth-section">
-  <h2>Science Road'a Katıl</h2>
-  <p>Bilim ve teknoloji topluluğuna katıl.</p>
-
-  <div class="auth-box">
-    <h3>Giriş Yap</h3>
-    <input type="email" id="login-email" placeholder="E-posta">
-    <input type="password" id="login-password" placeholder="Şifre">
-    <button onclick="login()">Giriş Yap</button>
-  </div>
-
-  <div class="auth-box">
-    <h3>Hesap Oluştur</h3>
-    <input type="text" id="register-username" placeholder="Kullanıcı adı">
-    <input type="email" id="register-email" placeholder="E-posta">
-    <input type="password" id="register-password" placeholder="Şifre (en az 8 karakter)">
-    <button onclick="register()">Kayıt Ol</button>
-  </div>
-
-  <p id="auth-message"></p>
+<section class="hero"><span class="eyebrow">SCIENCE · TECHNOLOGY · INNOVATION</span><h1>Merak et. Öğren. Üret. Paylaş.</h1><p>Science Road; bilimi, yazılımı ve teknolojiyi merak edenleri aynı yerde buluşturan açık bir bilgi ve üretim topluluğudur. Temel kavramlardan gerçek projelere uzanan bir keşif yolculuğuna başla.</p><a class="btn" href="#alanlar">Keşfetmeye başla →</a><a class="btn secondary" href="community.html">Topluluğa katıl →</a></section>
+<input class="search" id="search" type="search" placeholder="İçerik ara: Python, yapay zekâ, fizik...">
+<h2 id="gundem">Öne çıkan içerikler</h2><p class="muted">Bilim ve teknolojiye giriş niteliğinde konu anlatımları ve tartışma başlıkları.</p>
+<div class="filters" id="filters"><button class="filter active" data-filter="all">Tümü</button><button class="filter" data-filter="ai">Yapay zekâ</button><button class="filter" data-filter="code">Programlama</button><button class="filter" data-filter="science">Bilim</button><button class="filter" data-filter="project">Projeler</button></div>
+<section class="grid" id="articles">
+<article class="panel card" data-category="ai"><span class="tag">YAPAY ZEKÂ</span><h3>Büyük dil modelleri nasıl çalışır?</h3><p>Token kavramı, Transformer mimarisi, eğitim verisi ve modelin sonraki kelimeyi tahmin etme yaklaşımını adım adım tanı.</p><a class="read" href="ai.html">Yapay zekâ rehberine git →</a></article>
+<article class="panel card" data-category="code"><span class="tag">PROGRAMLAMA</span><h3>Python ve C: hangi dili ne zaman seçmeli?</h3><p>Python hızlı prototipleme ve veri bilimi için öne çıkarken C, bellek yönetimi ve donanıma yakın programlama öğretir.</p><a class="read" href="computer-science.html">Bilgisayar bilimlerini keşfet →</a></article>
+<article class="panel card" data-category="science"><span class="tag">FİZİK</span><h3>Kuantum bilgisayarlar neyi farklı yapar?</h3><p>Kübit, süperpozisyon ve dolaşıklık kavramlarını öğren. Kuantum bilgisayarların her problemi daha hızlı çözmediğini de unutma.</p><a class="read" href="research.html">Bilim alanına git →</a></article>
+<article class="panel card" data-category="project"><span class="tag">ELEKTRONİK · IOT</span><h3>ESP32 ile ilk akıllı cihazını tasarla</h3><p>Geliştirme kartı, sensör, Wi-Fi bağlantısı ve basit bir otomasyon fikriyle elektronik dünyasına giriş yap.</p><a class="read" href="projects.html">Laboratuvarı keşfet →</a></article>
+<article class="panel card" data-category="code"><span class="tag">ALGORİTMA</span><h3>Algoritma düşüncesi nasıl geliştirilir?</h3><p>Problemi parçalara ayır, girdileri ve çıktıları tanımla, çözümü sözde kodla ifade et ve test örnekleri oluştur.</p><a class="read" href="computer-science.html">Öğrenmeye devam et →</a></article>
+<article class="panel card" data-category="science"><span class="tag">ARAŞTIRMA</span><h3>Bilimsel makale nasıl okunur?</h3><p>Özet, yöntem, sonuçlar ve sınırlılıklar bölümlerini takip ederek bir araştırmanın neyi kanıtladığını değerlendirmeyi öğren.</p><a class="read" href="research.html">Araştırma rehberine git →</a></article>
+</section><p id="empty" class="muted" hidden>Aramana uygun içerik bulunamadı.</p>
+<h2 id="alanlar">Keşif alanları</h2><section class="grid">
+<a class="panel card" href="ai.html"><span class="tag">01 · INTELLIGENCE</span><h3>✳ Yapay Zekâ</h3><p>Makine öğrenmesi, derin öğrenme, üretken yapay zekâ ve büyük dil modelleri.</p><span class="read">Alanı incele →</span></a>
+<a class="panel card" href="computer-science.html"><span class="tag">02 · COMPUTING</span><h3>⌘ Bilgisayar Bilimleri</h3><p>Programlama, algoritmalar, veri yapıları, ağlar ve siber güvenlik.</p><span class="read">Alanı incele →</span></a>
+<a class="panel card" href="research.html"><span class="tag">03 · DISCOVERY</span><h3>⚛ Bilim ve Araştırma</h3><p>Fizik, matematik, astronomi, biyoloji ve bilimsel yöntem.</p><span class="read">Alanı incele →</span></a>
+<a class="panel card" href="projects.html"><span class="tag">04 · BUILD</span><h3>⚙ Projeler ve Laboratuvar</h3><p>Arduino, ESP32, robotik, yazılım ve açık kaynak çalışmalar.</p><span class="read">Alanı incele →</span></a>
 </section>
-  
-const API_URL = "http://127.0.0.1:8000";
-
-async function register() {
-  const username = document.getElementById("register-username").value;
-  const email = document.getElementById("register-email").value;
-  const password = document.getElementById("register-password").value;
-
-  const response = await fetch(`${API_URL}/register`, {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({username, email, password})
-  });
-
-  const data = await response.json();
-  document.getElementById("auth-message").textContent =
-    response.ok ? "Kayıt başarılı! Şimdi giriş yapabilirsin." : data.detail;
-}
-
-async function login() {
-  const email = document.getElementById("login-email").value;
-  const password = document.getElementById("login-password").value;
-
-  const response = await fetch(`${API_URL}/login`, {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({email, password})
-  });
-
-  const data = await response.json();
-
-  if (response.ok) {
-    localStorage.setItem("science_token", data.access_token);
-    document.getElementById("auth-message").textContent =
-      "Giriş başarılı! Science Road'a hoş geldin.";
-  } else {
-    document.getElementById("auth-message").textContent = data.detail;
-  }
-}
-
-</script>
-
-</body>
-</html>
+<h2 id="rehberler">Öğrenme yolculukları</h2><section class="grid">
+<article class="panel card"><h3>Python'a başlangıç</h3><p>Değişkenler → koşullar → döngüler → fonksiyonlar → listeler ve sözlükler → dosyalar → küçük projeler.</p></article>
+<article class="panel card"><h3>C programlama temelleri</h3><p>Değişkenler ve veri tipleri → if/switch → döngüler → fonksiyonlar → diziler → pointer ve bellek.</p></article>
+<article class="panel card"><h3>Yapay zekâya giriş</h3><p>Python ve matematik temeli → veri işleme → makine öğrenmesi → model değerlendirme → sinir ağları.</p></article>
+<article class="panel card"><h3>Siber güvenliğe giriş</h3><p>Ağ temelleri → Linux → web teknolojileri → güvenlik ilkeleri → yalnızca izinli laboratuvarlarda uygulama.</p></article>
+</section>
+<section class="panel callout"><h2>Bilgiyi tek başına tüketme, birlikte geliştir.</h2><p class="muted">Bir soru sor, öğrendiğin bir konuyu anlat veya üzerinde çalıştığın projeyi paylaş.</p><a class="btn" href="community.html">Topluluk sayfasını aç →</a></section>
+</main></div><footer>SCIENCE ROAD · Bilim, teknoloji ve açık bilgi paylaşımı.</footer>
+<script>
+const search=document.getElementById('search'),cards=[...document.querySelectorAll('#articles .card')],buttons=[...document.querySelectorAll('.filter')];let category='all';
+function filterCards(){const q=search.value.toLocaleLowerCase('tr');let count=0;cards.forEach(card=>{const ok=(category==='all'||card.dataset.category===category)&&card.textContent.toLocaleLowerCase('tr').includes(q);card.hidden=!ok;if(ok)count++});document.getElementById('empty').hidden=count>0}
+search.addEventListener('input',filterCards);buttons.forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.filter;buttons.forEach(b=>b.classList.toggle('active',b===btn));filterCards()}));
+</script></body></html>
